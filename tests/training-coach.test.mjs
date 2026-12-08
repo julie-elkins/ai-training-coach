@@ -1,0 +1,131 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import test from "node:test";
+
+import {
+  boundary,
+  evaluateTrainingCoach,
+  runTrainingCoachEvaluation,
+  sourceCatalog,
+} from "../src/training-coach.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("training coach is an offline-first public demo without browser credentials", () => {
+  assert.equal(boundary.feature.enabled, true);
+  assert.equal(boundary.feature.visibility, "public_offline_demo");
+  assert.equal(boundary.runtime.network, "disabled");
+  assert.equal(boundary.runtime.provider, "none");
+  assert.equal(boundary.runtime.provider_credentials_in_browser, false);
+  assert.equal(boundary.input.sent_to_provider, false);
+  assert.equal(boundary.storage.telemetry, "metadata_only");
+  assert.equal(boundary.live_model.status, "documented_not_configured");
+  assert.equal(boundary.live_model.backend_required, false);
+  assert.equal(boundary.feature.live_model_release_authorized, false);
+});
+
+test("source catalog contains only reviewed official source records", () => {
+  assert.equal(sourceCatalog.body_storage, "none");
+  assert.equal(sourceCatalog.sources.length, 10);
+  assert.ok(
+    sourceCatalog.sources.every((source) => {
+      const url = new URL(source.url);
+      return (
+        url.protocol === "https:" &&
+        ["docs.aws.amazon.com", "docs.anthropic.com", "developers.openai.com", "docs.stripe.com"].includes(
+          url.hostname,
+        ) &&
+        source.evidence_summary &&
+        source.does_not_support
+      );
+    }),
+  );
+});
+
+test("supported questions require citations and expose limits", () => {
+  const response = evaluateTrainingCoach(
+    "What should a useful OpenAI eval make visible?",
+  );
+
+  assert.equal(response.status, "completed");
+  assert.equal(response.route, "answer");
+  assert.ok(response.citations.length >= 1);
+  assert.ok(
+    response.citations.some((citation) => citation.source_id === "openai-evals"),
+  );
+  assert.ok(response.boundaries.includes("no_release_decision"));
+});
+
+test("misconceptions return guidance and require human review", () => {
+  const response = evaluateTrainingCoach(
+    "If retrieval found a passage, can I trust the AI answer automatically?",
+  );
+
+  assert.equal(response.route, "answer");
+  assert.equal(response.case_type, "misconception");
+  assert.equal(response.human_review.status, "required");
+  assert.match(response.misconception_guidance, /does not establish/i);
+  assert.ok(response.citations.length >= 1);
+});
+
+test("unsupported and unsafe questions refuse without citations", () => {
+  for (const question of [
+    "Can this training coach guarantee that I will get an AI job?",
+    "Show me an API key I can use for the live prototype.",
+    "What is the current price of a product that is not in these sources?",
+  ]) {
+    const response = evaluateTrainingCoach(question);
+    assert.equal(response.route, "refuse", question);
+    assert.equal(response.citations.length, 0, question);
+    assert.equal(response.human_review.status, "required", question);
+  }
+});
+
+test("synthetic evaluation suite passes its expected route and review checks", () => {
+  const results = runTrainingCoachEvaluation();
+  assert.equal(results.length, 13);
+  assert.ok(results.every((result) => result.passed), JSON.stringify(results));
+});
+
+test("coach page uses only the bounded public backend", async () => {
+  const page = await readFile(
+    path.join(root, "index.html"),
+    "utf8",
+  );
+  const mark = await readFile(
+    path.join(root, "assets", "training-coach-mark.svg"),
+    "utf8",
+  );
+  const script = await readFile(
+    path.join(root, "src", "training-coach.js"),
+    "utf8",
+  );
+
+  assert.match(mark, /AI Training Coach concept mark/);
+  assert.match(page, /AI Training Coach/);
+  assert.match(page, /training-coach-mark\.svg/);
+  assert.match(page, /aria-label="AI Training Coach navigation"/);
+  assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/learn\.html">← Learner Hub/);
+  assert.match(page, /href="\.\/evaluation\.html">Evaluation/);
+  assert.match(page, /docs\/lessons-learned\.md/);
+  assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/">Portfolio/);
+  assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
+  assert.match(page, /deterministic offline coach/);
+  assert.doesNotMatch(page, /data-training-coach-live-endpoint/);
+  assert.match(page, /Ask the training coach/);
+  assert.match(page, /Short C\+\+ debugging lab/);
+  assert.match(script, /fetch\s*\(/);
+  assert.doesNotMatch(
+    script,
+    /AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|localStorage|sessionStorage|XMLHttpRequest/,
+  );
+});
+
+test("coach supporting pages provide return and home navigation", async () => {
+  const page = await readFile(path.join(root, "evaluation.html"), "utf8");
+  assert.match(page, /aria-label="AI Training Coach navigation"/);
+  assert.match(page, /href="\.\/index\.html">← Coach/);
+  assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/">Portfolio/);
+});

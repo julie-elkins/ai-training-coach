@@ -1,0 +1,11 @@
+{
+  "name": "ai-training-coach",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
