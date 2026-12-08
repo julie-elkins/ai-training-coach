@@ -38,7 +38,11 @@ live model quality or production readiness.
 - `src/training-coach-boundary.json` — machine-readable runtime boundary
 - `src/training-coach-evals.json` — synthetic evaluation cases
 - `src/training-coach-source-catalog.json` — reviewed source records
+- `src/curriculum-update.js` — source-revision to curriculum-review contract
+- `src/curriculum-update-cases.json` — synthetic curriculum maintenance cases
 - `evaluation.html` — case-level evaluation report
+- `curriculum-update.html` — public explanation of the update workflow
+- `labs/cpp-debugging/` — compiled modern C++ debugging exercise
 - `docs/design-decisions.md` — architecture decision record
 - `docs/lessons-learned.md` — evidence-linked design lessons
 
@@ -48,6 +52,18 @@ This project is not an external customer deployment, a general-purpose
 chatbot, a production approval system, or proof that a cited answer is correct.
 The human review state remains visible because the coach can identify evidence
 and limits, but it cannot make release or business decisions.
+
+## Curriculum maintenance
+
+The curriculum-update workflow turns a recorded source revision into a bounded
+review packet. It identifies affected learning objects, names the evaluations
+that should run next, and keeps publication unauthorized until a human reviews
+the evidence. The example uses synthetic autonomy-platform material and does
+not fetch live documentation or use proprietary product content.
+
+The C++ lab is intentionally small: it demonstrates reading, debugging, and
+testing a credible modern C++ example. It does not claim production autonomy
+engineering experience or learner mastery.
 
 ## Relationship to the portfolio
 

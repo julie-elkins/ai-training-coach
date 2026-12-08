@@ -109,6 +109,7 @@ test("coach page uses only the bounded public backend", async () => {
   assert.match(page, /aria-label="AI Training Coach navigation"/);
   assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/learn\.html">← Learner Hub/);
   assert.match(page, /href="\.\/evaluation\.html">Evaluation/);
+  assert.match(page, /href="\.\/curriculum-update\.html">Curriculum updates/);
   assert.match(page, /docs\/lessons-learned\.md/);
   assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/">Portfolio/);
   assert.match(page, /official AWS, Anthropic, OpenAI, and\s+Stripe/);
@@ -116,6 +117,7 @@ test("coach page uses only the bounded public backend", async () => {
   assert.doesNotMatch(page, /data-training-coach-live-endpoint/);
   assert.match(page, /Ask the training coach/);
   assert.match(page, /Short C\+\+ debugging lab/);
+  assert.match(page, /Inspect curriculum updates/);
   assert.match(script, /fetch\s*\(/);
   assert.doesNotMatch(
     script,
@@ -128,4 +130,15 @@ test("coach supporting pages provide return and home navigation", async () => {
   assert.match(page, /aria-label="AI Training Coach navigation"/);
   assert.match(page, /href="\.\/index\.html">← Coach/);
   assert.match(page, /href="https:\/\/julie-elkins\.github\.io\/">Portfolio/);
+});
+
+test("curriculum update page exposes the bounded maintenance workflow", async () => {
+  const page = await readFile(
+    path.join(root, "curriculum-update.html"),
+    "utf8",
+  );
+  assert.match(page, /source revision/);
+  assert.match(page, /synthetic autonomy-platform material/);
+  assert.match(page, /human review/);
+  assert.match(page, /cpp-debugging\/README\.md/);
 });

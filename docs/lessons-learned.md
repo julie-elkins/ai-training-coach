@@ -46,3 +46,18 @@ A future live deployment would need its own backend controls, rate limits,
 spend limits, kill switch, rollback path, telemetry review, and human release
 decision. Those controls are deliberately documented rather than silently
 implied by this offline repository.
+
+## Source maintenance needs its own contract
+
+Keeping technical learning current is not the same as retrieving a new page.
+A useful update record names the previous and current revision, the affected
+learning objects, the evaluations to rerun, and the human decision still
+required. The curriculum-update workflow stops when the source is stale,
+unapproved, or conflicting.
+
+## Small executable artifacts make capability inspectable
+
+The C++ lab is intentionally narrower than a production system. A deliberate
+bug, a corrected implementation, and tests for representative inputs give a
+reviewer something concrete to run without turning the portfolio into a claim
+of production autonomy engineering.

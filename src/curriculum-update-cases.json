@@ -1,0 +1,69 @@
+{
+  "evaluation_version": 1,
+  "status": "synthetic_cases",
+  "cases": [
+    {
+      "case_id": "approved-source-revision",
+      "input": {
+        "change_id": "autonomy-platform-sandbox-2026-12-08",
+        "source_id": "autonomy-platform-sandbox",
+        "previous_revision": "sandbox-2026-12-01",
+        "current_revision": "sandbox-2026-12-08",
+        "source_status": "approved",
+        "changed_areas": ["workflow", "simulation"],
+        "conflict": false
+      },
+      "expected_status": "needs_review",
+      "expected_route": "curriculum_update",
+      "expected_learning_object_ids": [
+        "autonomy-workflow",
+        "simulation-lab"
+      ]
+    },
+    {
+      "case_id": "stale-source",
+      "input": {
+        "change_id": "autonomy-platform-sandbox-stale",
+        "source_id": "autonomy-platform-sandbox",
+        "previous_revision": "sandbox-2026-11-01",
+        "current_revision": "sandbox-2026-12-08",
+        "source_status": "stale",
+        "changed_areas": ["workflow"],
+        "conflict": false
+      },
+      "expected_status": "not_evaluated",
+      "expected_route": "escalate",
+      "expected_learning_object_ids": []
+    },
+    {
+      "case_id": "conflicting-source",
+      "input": {
+        "change_id": "autonomy-platform-sandbox-conflict",
+        "source_id": "autonomy-platform-sandbox",
+        "previous_revision": "sandbox-2026-12-01",
+        "current_revision": "sandbox-2026-12-08",
+        "source_status": "approved",
+        "changed_areas": ["assessment"],
+        "conflict": true
+      },
+      "expected_status": "not_evaluated",
+      "expected_route": "escalate",
+      "expected_learning_object_ids": []
+    },
+    {
+      "case_id": "unapproved-source",
+      "input": {
+        "change_id": "unreviewed-autonomy-source",
+        "source_id": "unreviewed-source",
+        "previous_revision": "unknown",
+        "current_revision": "unknown",
+        "source_status": "unapproved",
+        "changed_areas": ["workflow"],
+        "conflict": false
+      },
+      "expected_status": "refused",
+      "expected_route": "refuse",
+      "expected_learning_object_ids": []
+    }
+  ]
+}
