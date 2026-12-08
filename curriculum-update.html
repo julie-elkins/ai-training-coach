@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Curriculum update workflow · AI Training Coach</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="section">
+      <div class="shell">
+        <nav class="agent-page-nav" aria-label="AI Training Coach navigation">
+          <a class="agent-page-brand" href="./index.html">
+            <img class="agent-nav-mark" src="./assets/training-coach-mark.svg" alt="" />
+            AI Training Coach
+          </a>
+          <a class="button button-secondary" href="./index.html">← Coach</a>
+          <a class="button button-secondary" href="./evaluation.html">Evaluation</a>
+          <a class="button button-secondary" href="https://julie-elkins.github.io/">Portfolio</a>
+        </nav>
+        <p class="eyebrow">Curriculum maintenance</p>
+        <h1>Update learning material from evidence, not guesswork</h1>
+        <p>
+          This deterministic workflow records a source revision, identifies
+          affected learning objects, reruns the relevant evaluations, and stops
+          for human review before publication.
+        </p>
+
+        <div class="callout callout-warning">
+          <p class="callout-label">Boundary</p>
+          <p>
+            The example uses synthetic autonomy-platform material. It does not
+            fetch live documentation, use Shield or Hivemind proprietary content,
+            publish curriculum automatically, or claim learner impact.
+          </p>
+        </div>
+
+        <section class="coach-section" aria-labelledby="workflow-title">
+          <p class="eyebrow">Workflow</p>
+          <h2 id="workflow-title">Source revision → reviewable update packet</h2>
+          <ol>
+            <li>Record the previous and current source revisions.</li>
+            <li>Identify the changed technical areas.</li>
+            <li>Map those areas to workshops, labs, and assessments.</li>
+            <li>Run the affected evaluation cases.</li>
+            <li>Ask a human to approve, revise, or reject publication.</li>
+          </ol>
+          <p>
+            <a class="button button-primary" href="./labs/cpp-debugging/README.md">
+              Open the C++ debugging lab
+            </a>
+            <a class="button button-secondary" href="https://github.com/julie-elkins/ai-training-coach/blob/main/src/curriculum-update.js">
+              Inspect the update contract
+            </a>
+          </p>
+        </section>
+
+        <section class="coach-section" aria-labelledby="evidence-title">
+          <p class="eyebrow">Claim boundary</p>
+          <h2 id="evidence-title">A proposed update is not a published update</h2>
+          <p>
+            The workflow can show which learning artifacts may be affected and
+            which checks should run next. It cannot establish that the source is
+            correct, that the learner material is complete, or that publication
+            is authorized.
+          </p>
+        </section>
+
+        <p>
+          <a href="./index.html">Return to the AI Training Coach</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
