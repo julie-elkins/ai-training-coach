@@ -151,21 +151,15 @@
           <p class="eyebrow">Learning module</p>
           <h2 id="coach-lab-title">Short C++ debugging lab</h2>
           <p>
-            This exercise is a learning module, not executable code inside the
-            coach. The goal is to practice diagnosing a bounded failure and
-            stating what evidence would confirm the fix.
+            The detailed exercise lives in the repository as a separate
+            learning artifact. Practice diagnosing a bounded failure, making
+            the smallest correction, and testing representative inputs.
           </p>
-          <pre class="coach-code"><code>int total = 0;
-for (int value : values) {
-  total =+ value; // What behavior does this actually express?
-}
-return total;</code></pre>
-          <ol>
-            <li>State the observed behavior without guessing at intent.</li>
-            <li>Identify the smallest code change that matches the likely intent.</li>
-            <li>Choose a test for an empty list, one value, and multiple values.</li>
-            <li>Explain what the tests still do not prove.</li>
-          </ol>
+          <p>
+            <a class="button button-primary" href="./labs/cpp-debugging/README.md">
+              Open the C++ debugging lab
+            </a>
+          </p>
         </section>
 
         <section class="coach-section" aria-labelledby="coach-design-title">
